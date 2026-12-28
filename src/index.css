@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #09070f;
+    --aurora-rose: #f472b6;
+    --aurora-orchid: #c084fc;
+    --aurora-cyan: #67e8f9;
+    --glass-bg: rgba(18, 13, 29, 0.56);
+    --glass-border: rgba(255, 224, 244, 0.11);
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: #f7f3fb;
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor a,
+    body.has-custom-cursor button,
+    body.has-custom-cursor [role='button'],
+    body.has-custom-cursor input,
+    body.has-custom-cursor textarea {
+      cursor: none;
+    }
+  }
+}
+
+/* Velvet frosted glass surface with 1px iridescent inner rim */
+@layer components {
+  .glass-panel {
+    background: linear-gradient(
+      148deg,
+      rgba(28, 20, 44, 0.62) 0%,
+      rgba(13, 10, 22, 0.58) 100%
+    );
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    border: 1px solid rgba(255, 228, 245, 0.1);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 232, 248, 0.13),
+      inset 0 0 0 1px rgba(192, 132, 252, 0.04),
+      0 26px 65px -20px rgba(0, 0, 0, 0.72);
+  }
+
+  .glass-pill {
+    background: rgba(16, 12, 26, 0.66);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(255, 228, 245, 0.12);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 232, 248, 0.14),
+      0 14px 42px -12px rgba(0, 0, 0, 0.76);
+  }
+
+  .text-gradient-bio {
+    background: linear-gradient(115deg, #fde7f3 6%, #f472b6 42%, #c084fc 72%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(118deg, #e0f9ff 0%, #67e8f9 44%, #c084fc 76%, #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Bento spotlight mouse-coordinate tracking */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-opacity: 0;
+  --spotlight-color: rgba(244, 114, 182, 0.16);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--spotlight-opacity);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    440px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-color),
+    rgba(192, 132, 252, 0.08) 40%,
+    transparent 72%
+  );
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--spotlight-opacity);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    330px circle at var(--mouse-x) var(--mouse-y),
+    rgba(244, 114, 182, 0.7),
+    rgba(192, 132, 252, 0.55) 42%,
+    rgba(103, 232, 249, 0.45) 68%,
+    transparent 82%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Subtle architectural aurora grid */
+.spatial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 224, 244, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 224, 244, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 42%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 42%, #000 18%, transparent 78%);
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09070f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 114, 182, 0.24);
+  border-radius: 999px;
+  border: 2px solid #09070f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(192, 132, 252, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-mesh-slow,
+  .animate-mesh-reverse,
+  .animate-pulse-soft,
+  .animate-spin-slow,
+  .animate-twinkle {
+    animation: none !important;
+  }
+}
